@@ -69,6 +69,7 @@ INTERFAZ GRÁFICA
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Diagrama_Interfaz.PNG!
 
 Para esta última etapa, se decodifica la trama proveniente del microcontrolador y a través del protocolo de comunicación serial RS-232 se establece la transmisión de datos desde el microcontrolador a la PC.
+
 Para la interfaz se contaba con un diseño previo que consta de 2 display para visualizar las señales de audio provenientes del microcontrolador (grabadas por micrófono), así como el espectro de la señal calculado directamente en la interfaz. 
 
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Demo.PNG!
@@ -77,7 +78,7 @@ En esta versión demo se graba durante un intervalo de tiempo la señal de audio
 
 A continuación, se muestran las frecuencias de las notas musicales:
 
-!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Frecuencia_Notas_Musicales.PNG!
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Frecuencias_Notas_Musicales.PNG!
 
 Donde las frecuencias de interés en particular son:
 
@@ -110,9 +111,9 @@ Las demás funcionalidades quedan igual y se logran apreciar de la siguiente man
 
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Serial_TD.PNG!
 
-!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Serial_OK.PNG!
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Serial_ok.PNG!
 
-Para apreciar la acción del filtrado se colocó una frecuencia de 550 Hz (la cual esta en la zona de atenuación de nuestro filtro, la cual es toda frecuencia mayor a los 500 Hz). Se logra apreciar la reducción de los picos de ruido en la señal captada en la interfaz.
+Para apreciar la acción del filtrado se colocó una frecuencia de 550 Hz (la cual esta en la zona de atenuación de nuestro filtro, la cual es toda frecuencia mayor a los 500 Hz). Se logra apreciar la reducción de la amplitud y el nivel de la señal captada en la interfaz.
  
 Para el caso con filtro:
 
