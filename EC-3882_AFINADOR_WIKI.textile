@@ -3,11 +3,102 @@ Departamento de Electrónica y Circuitos
 Profesor: Novel Certad
 Asignatura: Laboratorio de Proyectos II
 Código: EC-3882
-Trimestre: Enero – Junio 2019
+Semestre: Enero – Junio 2019
 
-AFINADOR DIGITAL PARA GUITARRA ACUSTICA EN MATLAB
+SISTEMA DE ADQUISICIÓN Y ANÁLISIS DE SEÑALES PARA DETECCIÓN DE EVENTOS: AFINADOR DIGITAL PARA GUITARRA ACÚSTICA EN MATLAB
 
 Integrantes del grupo:
 Fulvio D’Adazzio Carnet: 07-40794
 Harold Harting Carnet: 14-10477
 Sección: 1 Grupo: 1
+
+En esta propuesta de proyecto se presenta el esquema con el cual se realizará un afinador digital, el cual se divide a modo general en 3 partes, canal de adquisición de datos, procesamiento y la interfaz gráfica con la interpretación de las señales de entrada. Dado este desglose, se tienen 3 objetivos principales: 
+
+• Elaborar un sistema de adquisición y acondicionamiento de datos apto para el DEMOQE, que será nuestro microcontrolador a usar. 
+
+• Codificar un programa que permita a nuestro microcontrolador procesar los datos y entregarlos a la PC, además de implementar el filtro digital y activarlo/desactivarlo mediante un pulsador. 
+
+• Desarrollar de una interfaz para lograr la visualización de la señal obtenida en la PC, así como lograr las alarmas respectivas del afinador al momento de detectar la nota tocada y mostrar su espectro en frecuencia. 
+
+ESPECIFICACIONES DEL PROYECTO
+
+• Uno o dos sensores analógicos (acelerómetros, micrófonos, ultrasonidos infrarojos): en este caso se empleará un micrófono ECM. 
+• Codificación en firmware de una función de filtrado que implemente un filtro digital FIR o IIR del máximo orden posible y de coeficientes variables. 
+• El filtro digital debe ser activado/desactivado por medio de un pulsador. 
+• Software: interfaz de usuario que permita la visualización de las alarmas respectivas. 
+
+SISTEMA DE ADQUISICION DE DATOS: ACONDICIONAMIENTO DE LA SEÑAL
+
+Para un micrófono Electrect (Electrect Condenser Microphone, ECM):
+ 
+• Alimentación 1.5 V a 10V y ancho de banda: 50 Hz – 16 KHz. 
+• Salida analógica unipolar de 2.6 Vdc +/- 50 mVpac. Señal con fc = 100 Hz y el espectro cae a ms = 3. 
+• Se consta con un OpAmp Single Supply LM324 (Unity Gain Bandwith: 1 MHz, SR: 2V/μs), VCC=5V y VDD=3V. 
+• RL: 1 KΩ a 4.7 KΩ, C: 1 – 10 μf. Corriente @ RL=2.4 kΩ, Vs=5.0 Vdc: 1.0 (max) mA. 
+
+Es necesario que la señal se encuentre dentro del rango de 0 a 3V para ser pasada al microcontrolador sin inconvenientes, es por esto el convertidor de nivel en esta etapa. Como ya se cuenta con un filtro FIR de orden 28 no se empleará el filtro pasabajo del diagrama, ya que de igual manera se logra limitar el ancho de banda y eliminar ruido presente en la señal con el filtro digital. 
+
+FIGURA DIAGRAMA DE MIC
+
+PROCESAMIENTO DE LA SEÑAL
+
+La señal analógica luego de pasar por la etapa de acondicionamiento pasará a ser convertida en una señal binaria por el conversor integrado (de 8bits) en el microprocesador. 
+
+En esta etapa se muestrea la señal analógica y se realiza la conversión a digital, almacenando en memoria los datos que se van obteniendo. Luego de ser procesada la información pasa a la PC para ser interpretada por la aplicación/interfaz que se empleó.
+
+FIGURA DIAGRAMA MICRO
+
+Se codificó la señal de la siguiente manera: 
+
+FIGURA CODIFICACION CODEWARRIOR 
+
+EXPLICAR (dos protocolos)
+
+El filtro digital se implementó de la siguiente forma:
+
+FIGURA FILTRO CODEWARRIOR 
+
+EXPLICAR
+
+La activación y desactivación se implementó mediante una interrupción en el pulsador seleccionado, en este caso el ‘PTA2’.
+
+INTERFAZ GRÁFICA
+
+FIGURA DIAGRAMA INTERFAZ
+
+Para esta última etapa, se decodifica la trama proveniente del microcontrolador y a través del protocolo de comunicación serial RS-232 se establece la transmisión de datos desde el microcontrolador a la PC.
+Para la interfaz se contaba con un diseño previo que consta de 2 display para visualizar las señales de audio provenientes del microcontrolador (grabadas por micrófono), así como el espectro de la señal calculado directamente en la interfaz. 
+
+FIGURA AFINADOR_DEMO
+
+En esta versión demo se graba durante un intervalo de tiempo la señal de audio y se procede a realizar la Transformada de Fourier junto con la comparación de su frecuencia fundamental para determinar si el tono corresponde a los tonos de referencia de las cuerdas estándar de la guitarra, escogidos a través de botones interactivos en el menú mostrado.
+
+A continuación, se muestran las frecuencias de las notas musicales:
+
+FIGURA FRECUENCIAS DE NOTAS
+
+Donde las frecuencias de interés en particular son:
+
+Mi: 329.63 Hz
+Si: 246.94 Hz
+Sol: 196 Hz
+Re: 146 Hz
+La: 110 Hz
+Mi: 82.41 Hz
+
+En caso de ajuste se dispone de un indicador que muestra el error que tiene la nota tocada con la referencia, y también se muestra un mensaje de subir o bajar la nota que fue tocada según sea el caso. 
+
+FIGURA AFINADOR_DEMO_TU, TD Y OK
+
+Ya para nuestra interfaz con comunicación serial implementada se conservó el mismo modelo de display que se tenía en la versión demo. En este caso, se realizó la decodificación de la trama de la siguiente manera:
+
+FIGURA DECODIFICACION
+
+En donde se realizan las modificaciones pertinentes para los casos de transmitir con filtrado o sin filtrado (ya que se tienen dos protocolos diferentes de codificación para cada uno).
+
+EXPLICAR DECOD
+
+Las demás funcionalidades quedan igual y se logra apreciar de la siguiente manera:
+
+FIGURAS TU TD OK Y CON Y SIN FILTRO
+
