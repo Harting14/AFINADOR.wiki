@@ -20,6 +20,8 @@ En esta propuesta de proyecto se presenta el esquema con el cual se realizará u
 
 • Desarrollar de una interfaz para lograr la visualización de la señal obtenida en la PC, así como lograr las alarmas respectivas del afinador al momento de detectar la nota tocada y mostrar su espectro en frecuencia. 
 
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Diagrama_de_Bloques.PNG!
+
 ESPECIFICACIONES DEL PROYECTO
 
 • Uno o dos sensores analógicos (acelerómetros, micrófonos, ultrasonidos infrarojos): en este caso se empleará un micrófono ECM. 
@@ -46,7 +48,7 @@ La señal analógica luego de pasar por la etapa de acondicionamiento pasará a 
 
 En esta etapa se muestrea la señal analógica y se realiza la conversión a digital, almacenando en memoria los datos que se van obteniendo. Luego de ser procesada la información pasa a la PC para ser interpretada por la aplicación/interfaz que se empleó.
 
-FIGURA DIAGRAMA MICRO
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Diagrama_Micro.PNG!
 
 Se codificó la señal de la siguiente manera: 
 
@@ -64,18 +66,18 @@ La activación y desactivación se implementó mediante una interrupción en el 
 
 INTERFAZ GRÁFICA
 
-FIGURA DIAGRAMA INTERFAZ
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Diagrama_Interfaz.PNG!
 
 Para esta última etapa, se decodifica la trama proveniente del microcontrolador y a través del protocolo de comunicación serial RS-232 se establece la transmisión de datos desde el microcontrolador a la PC.
 Para la interfaz se contaba con un diseño previo que consta de 2 display para visualizar las señales de audio provenientes del microcontrolador (grabadas por micrófono), así como el espectro de la señal calculado directamente en la interfaz. 
 
-FIGURA AFINADOR_DEMO
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Demo.PNG!
 
 En esta versión demo se graba durante un intervalo de tiempo la señal de audio y se procede a realizar la Transformada de Fourier junto con la comparación de su frecuencia fundamental para determinar si el tono corresponde a los tonos de referencia de las cuerdas estándar de la guitarra, escogidos a través de botones interactivos en el menú mostrado.
 
 A continuación, se muestran las frecuencias de las notas musicales:
 
-FIGURA FRECUENCIAS DE NOTAS
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Frecuencia_Notas_Musicales.PNG!
 
 Donde las frecuencias de interés en particular son:
 
@@ -88,17 +90,35 @@ Mi: 82.41 Hz
 
 En caso de ajuste se dispone de un indicador que muestra el error que tiene la nota tocada con la referencia, y también se muestra un mensaje de subir o bajar la nota que fue tocada según sea el caso. 
 
-FIGURA AFINADOR_DEMO_TU, TD Y OK
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Demo_TU.PNG!
+
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Demo_TD.PNG!
+
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Demo_OK.PNG!
 
 Ya para nuestra interfaz con comunicación serial implementada se conservó el mismo modelo de display que se tenía en la versión demo. En este caso, se realizó la decodificación de la trama de la siguiente manera:
 
-FIGURA DECODIFICACION
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Decodificacion_Interfaz.PNG!
 
 En donde se realizan las modificaciones pertinentes para los casos de transmitir con filtrado o sin filtrado (ya que se tienen dos protocolos diferentes de codificación para cada uno).
 
 EXPLICAR DECOD
 
-Las demás funcionalidades quedan igual y se logra apreciar de la siguiente manera:
+Las demás funcionalidades quedan igual y se logran apreciar de la siguiente manera:
 
-FIGURAS TU TD OK Y CON Y SIN FILTRO
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Serial_TU.PNG!
+
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Serial_TD.PNG!
+
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Serial_OK.PNG!
+
+Para apreciar la acción del filtrado se colocó una frecuencia de 550 Hz (la cual esta en la zona de atenuación de nuestro filtro, la cual es toda frecuencia mayor a los 500 Hz). Se logra apreciar la reducción de los picos de ruido en la señal captada en la interfaz.
+ 
+Para el caso con filtro:
+
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Serial_CF_550.PNG!
+
+Y por último, para el caso sin filtro:
+
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Serial_SF_550.PNG!
 
