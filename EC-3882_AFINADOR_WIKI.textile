@@ -78,7 +78,7 @@ En esta versión demo se graba durante un intervalo de tiempo la señal de audio
 
 A continuación, se muestran las frecuencias de las notas musicales:
 
-++++++++
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Frecuencias_Notas_Musicales.jpg!
 
 Donde las frecuencias de interés en particular son:
 
