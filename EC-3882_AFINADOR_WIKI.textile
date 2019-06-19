@@ -30,6 +30,8 @@ ESPECIFICACIONES DEL PROYECTO
 SISTEMA DE ADQUISICION DE DATOS: ACONDICIONAMIENTO DE LA SEÑAL
 
 Para un micrófono Electrect (Electrect Condenser Microphone, ECM):
+
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Esquematico_Microfono.PNG!
  
 • Alimentación 1.5 V a 10V y ancho de banda: 50 Hz – 16 KHz. 
 • Salida analógica unipolar de 2.6 Vdc +/- 50 mVpac. Señal con fc = 100 Hz y el espectro cae a ms = 3. 
@@ -37,8 +39,6 @@ Para un micrófono Electrect (Electrect Condenser Microphone, ECM):
 • RL: 1 KΩ a 4.7 KΩ, C: 1 – 10 μf. Corriente @ RL=2.4 kΩ, Vs=5.0 Vdc: 1.0 (max) mA. 
 
 Es necesario que la señal se encuentre dentro del rango de 0 a 3V para ser pasada al microcontrolador sin inconvenientes, es por esto el convertidor de nivel en esta etapa. Como ya se cuenta con un filtro FIR de orden 28 no se empleará el filtro pasabajo del diagrama, ya que de igual manera se logra limitar el ancho de banda y eliminar ruido presente en la señal con el filtro digital. 
-
-FIGURA DIAGRAMA DE MIC
 
 PROCESAMIENTO DE LA SEÑAL
 
