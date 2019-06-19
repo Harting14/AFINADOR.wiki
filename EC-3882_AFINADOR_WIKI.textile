@@ -74,9 +74,9 @@ Para la interfaz se contaba con un diseño previo que consta de 2 display para v
 
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Demo.PNG!
 
-En esta versión demo se graba durante un intervalo de tiempo la señal de audio y se procede a realizar la Transformada de Fourier junto con la comparación de su frecuencia fundamental para determinar si el tono corresponde a los tonos de referencia de las cuerdas estándar de la guitarra, escogidos a través de botones interactivos en el menú mostrado.
+En esta versión demo se graba durante un intervalo de tiempo (arbitrario) la señal de audio y se procede a realizar la Transformada de Fourier junto con la comparación de su frecuencia fundamental para determinar si el tono corresponde a los tonos de referencia de las cuerdas estándar de la guitarra, escogidos a través de botones interactivos en el menú mostrado.
 
-A continuación, se muestran las frecuencias de las notas musicales:
+A continuación, se muestran todas las frecuencias de las notas musicales:
 
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Frecuencias_Notas_Musicales.jpg!
 
@@ -89,7 +89,7 @@ Re: 146 Hz
 La: 110 Hz
 Mi: 82.41 Hz
 
-En caso de ajuste se dispone de un indicador que muestra el error que tiene la nota tocada con la referencia, y también se muestra un mensaje de subir o bajar la nota que fue tocada según sea el caso. 
+En caso de ajuste se dispone de un indicador que muestra el error que tiene la nota tocada con la referencia, y también se muestra un mensaje de subir o bajar la nota que fue tocada según sea el caso. Se dispone del mismo marcador para señalar la frecuencia fundamental que está siendo captada al realizar la Transformada de Fourier de la señal recibida y mostrarla.
 
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Demo_TU.PNG!
 
@@ -103,7 +103,7 @@ Ya para nuestra interfaz con comunicación serial implementada se conservó el m
 
 En donde se realizan las modificaciones pertinentes para los casos de transmitir con filtrado o sin filtrado (ya que se tienen dos protocolos diferentes de codificación para cada uno).
 
-EXPLICAR DECOD
+En esta versión se cambió el margen de error de la frecuencia fundamental de la señal y la de la referencia de la nota de 2% a 5% debido a que se dificultaba obtener ese nivel de precisión al momento de probar con la señal proveniente del microcontrolador. Como el 5% se encuentra dentro de los rangos de frecuencia adecuados para diferenciar una nota de las demás, no se presenta ningún inconveniente en realizar dicho cambio.
 
 Las demás funcionalidades quedan igual y se logran apreciar de la siguiente manera:
 
@@ -113,7 +113,7 @@ Las demás funcionalidades quedan igual y se logran apreciar de la siguiente man
 
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Serial_ok.PNG!
 
-Para apreciar la acción del filtrado se colocó una frecuencia de 550 Hz (la cual esta en la zona de atenuación de nuestro filtro, la cual es toda frecuencia mayor a los 500 Hz). Se logra apreciar la reducción de la amplitud y el nivel de la señal captada en la interfaz.
+Para apreciar la acción del filtrado se colocó una frecuencia de 550 Hz, la cual esta en la zona de atenuación de nuestro filtro (la cual es toda frecuencia mayor a los 500 Hz). Se logra apreciar la reducción de la amplitud y el nivel de la señal captada en la interfaz.
  
 Para el caso con filtro:
 
