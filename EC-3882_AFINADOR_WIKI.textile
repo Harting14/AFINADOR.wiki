@@ -40,7 +40,7 @@ Para un micrófono Electrect (Electrect Condenser Microphone, ECM):
 • Se consta con un OpAmp Single Supply LM324 (Unity Gain Bandwith: 1 MHz, SR: 2V/μs), VCC=5V y VDD=3V. 
 • RL: 1 KΩ a 4.7 KΩ, C: 1 – 10 μf. Corriente @ RL=2.4 kΩ, Vs=5.0 Vdc: 1.0 (max) mA. 
 
-Es necesario que la señal se encuentre dentro del rango de 0 a 3V para ser pasada al microcontrolador sin inconvenientes, es por esto el convertidor de nivel en esta etapa. Como ya se cuenta con un filtro FIR de orden 28 no se empleará el filtro pasabajo del diagrama, ya que de igual manera se logra limitar el ancho de banda y eliminar ruido presente en la señal con el filtro digital. 
+Es necesario que la señal se encuentre dentro del rango de 0 a 3V para ser pasada al microcontrolador sin inconvenientes, es por esto el convertidor de nivel en esta etapa. Como ya se cuenta con un filtro FIR elaborado en la etapa del microcontrolador, no se empleará el filtro pasabajo del diagrama, ya que de igual manera se logra limitar el ancho de banda y eliminar ruido presente en la señal con el filtro digital mencionado. 
 
 PROCESAMIENTO DE LA SEÑAL
 
@@ -118,6 +118,8 @@ Para apreciar la acción del filtrado se colocó una frecuencia de 550 Hz, la cu
 Para el caso con filtro:
 
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Afinador_Serial_CF_550.PNG!
+
+Cabe destacar que el pico observado no corresponde a la frecuencia fundamental (550 Hz), sino a un armónico considerablemente de menor amplitud que el que se sitúa a 550 Hz (no mostrado debido al límite de eje de frecuencia establecido en 500).
 
 Y por último, para el caso sin filtro:
 
