@@ -50,16 +50,17 @@ En esta etapa se muestrea la señal analógica y se realiza la conversión a dig
 
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Diagrama_Micro.PNG!
 
-Para la codificacion, dado que el resultado del filtro es un numero de 16 bits, se establecio un protocolo de 3 bytes, dejando los dos primeros bits de cada byte para señalización, y los demas bits distribuyen la informacion.
-Tenemos 2 casos para esta etapa, con y sin filtro, en el caso con filtro tenemos 16 bits de informacion distribuidos en 3 bytes de la siguiente manera 6,6,4 y para sincronismo los dos primero bits de cada byte seran 00,10,10, una vez establecido esto el codigo resultante fue el siguiente:
+Para la codificación, dado que el resultado del filtro es un número de 16 bits, se estableció un protocolo de 3 bytes, dejando los dos primeros bits de cada byte para señalización, y los demás bits distribuyen la información.
+Tenemos 2 casos para esta etapa, con y sin filtro. En el caso con filtro, tenemos 16 bits de información distribuidos en 3 bytes de la siguiente manera: 6,6,4 y para sincronismo los dos primeros bits de cada byte seran 00,10,10. Una vez establecido esto el código resultante fue el siguiente:
 
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(4)/CodificacionFiltrado.png!
 
-Luego para el caso sin filtro tenemos 8 bits de datos, mantuvimos el protocolo de 3 bytes (puede ser reducido a 2 pero requiere mas cambios en el receptor y el caso limitante es el que posee el filtrado), se distribuyen los bits de datos 0,4,4 y dejando como señalizacion 01,10,10 de modo que el cero inicial siemrpe indica el primer byte y el segundo bit de dicho byte indica si se esta utilizando el filtro o no, el codigo utilizado fue el siguiente:
+Luego para el caso sin filtro tenemos 8 bits de datos. Mantuvimos el protocolo de 3 bytes (puede ser reducido a 2 pero requiere más cambios en el receptor y el caso limitante es el que posee el filtrado). Se distribuyen los bits de datos 0,4,4 y dejando como señalización 01,10,10 de modo que el cero inicial siempre indica el primer byte y el segundo bit de dicho byte indica si se esta utilizando el filtro o no, el codigo utilizado fue el siguiente:
 
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(4)/CodificacionSinFiltrado.png!
 
-El filtro debemos recordar que es una serie de multiplicaciones de coeficientes fijos que dependen del orden del mismo, con la entrada y sus m valores anteriores, donde m es el orden del filtro, la forma mas eficiente de ejecutar esto es con un buffer circular de modo que se puede con el valor mas nuevo de la entrada reemplazar el mas viejo y sin tener que desplazar todo el arreglo, al ser FIR los coeficientes son simetricos por lo cual no importa en cual direccion rrecorramos el arreglo mientras empezemos en un extremo y terminemos en el otro (del mas nuevo al mas viejo o vice versa)
+El filtro debemos recordar que es una serie de multiplicaciones de coeficientes fijos que dependen del orden del mismo, con la entrada y sus m valores anteriores, donde m es el orden del filtro, la forma más eficiente de ejecutar esto es con un buffer circular de modo que se puede, con el valor más nuevo de la entrada, reemplazar el más viejo y sin tener que desplazar todo el arreglo, al ser FIR los coeficientes son simétricos, por lo cual, no importa en cual dirección recorramos el arreglo mientras empezemos en un extremo y terminemos en el otro (del más nuevo al más viejo o viceversa).
+
 El filtro digital se implementó de la siguiente forma:
 
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(4)/Filtro.png!
