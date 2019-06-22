@@ -50,11 +50,14 @@ En esta etapa se muestrea la señal analógica y se realiza la conversión a dig
 
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(3)/Diagrama_Micro.PNG!
 
-Se codificó la señal de la siguiente manera: 
+Para la codificacion, dado que el resultado del filtro es un numero de 16 bits, se establecio un protocolo de 3 bytes, dejando los dos primeros bits de cada byte para señalización, y los demas bits distribuyen la informacion.
+Tenemos 2 casos para esta etapa, con y sin filtro, en el caso con filtro tenemos 16 bits de informacion distribuidos en 3 bytes de la siguiente manera 6,6,4 y para sincronismo los dos primero bits de cada byte seran 00,10,10, una vez establecido esto el codigo resultante fue el siguiente:
 
-FIGURA CODIFICACION CODEWARRIOR 
+Imagenes(4)/CodificacionFiltrado.png
 
-EXPLICAR (dos protocolos)
+Luego para el caso sin filtro tenemos 8 bits de datos, mantuvimos el protocolo de 3 bytes (puede ser reducido a 2 pero requiere mas cambios en el receptor y el caso limitante es el que posee el filtrado), se distribuyen los bits de datos 0,4,4 y dejando como señalizacion 01,10,10 de modo que el cero inicial siemrpe indica el primer byte y el segundo bit de dicho byte indica si se esta utilizando el filtro o no, el codigo utilizado fue el siguiente:
+
+Imagenes(4)/CodificacionSinFiltrado.png
 
 El filtro digital se implementó de la siguiente forma:
 
