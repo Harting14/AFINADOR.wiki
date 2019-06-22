@@ -59,11 +59,10 @@ Luego para el caso sin filtro tenemos 8 bits de datos, mantuvimos el protocolo d
 
 !https://github.com/Harting14/AFINADOR/blob/master/Imagenes(4)/CodificacionSinFiltrado.png!
 
+El filtro debemos recordar que es una serie de multiplicaciones de coeficientes fijos que dependen del orden del mismo, con la entrada y sus m valores anteriores, donde m es el orden del filtro, la forma mas eficiente de ejecutar esto es con un buffer circular de modo que se puede con el valor mas nuevo de la entrada reemplazar el mas viejo y sin tener que desplazar todo el arreglo, al ser FIR los coeficientes son simetricos por lo cual no importa en cual direccion rrecorramos el arreglo mientras empezemos en un extremo y terminemos en el otro (del mas nuevo al mas viejo o vice versa)
 El filtro digital se implementó de la siguiente forma:
 
-FIGURA FILTRO CODEWARRIOR 
-
-EXPLICAR
+!https://github.com/Harting14/AFINADOR/blob/master/Imagenes(4)/Filtro.png!
 
 La activación y desactivación se implementó mediante una interrupción en el pulsador seleccionado, en este caso el ‘PTA2’.
 
